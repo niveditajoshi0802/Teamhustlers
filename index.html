@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIAS Bhimtal – Question Paper Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="#">
+        <div class="logo-emblem">B</div>
+        <div class="logo-text-wrap">
+          <span class="logo-text"><span>BIAS</span> Bhimtal</span>
+          <span class="logo-sub">Question Paper Archive</span>
+        </div>
+      </a>
+
+      <div class="header-search">
+        <i class="ti ti-search search-icon"></i>
+        <input type="text" id="search-input" placeholder="Search papers, topics, branches… [/]" autocomplete="off" spellcheck="false" />
+        <span class="search-count" id="search-count"></span>
+      </div>
+
+      <nav class="header-nav">
+        <button class="nav-btn active" data-tab="browse">
+          <i class="ti ti-books"></i>
+          <span>Browse</span>
+        </button>
+        <button class="nav-btn" data-tab="bookmarks">
+          <i class="ti ti-bookmark"></i>
+          <span>Saved</span>
+          <span id="bookmark-count" style="background:rgba(201,168,76,0.2);color:var(--gold);border-radius:10px;padding:1px 6px;font-size:0.65rem;font-family:var(--font-mono)"></span>
+        </button>
+        <button class="nav-btn" data-tab="downloads">
+          <i class="ti ti-download"></i>
+          <span>History</span>
+          <span id="download-count" style="background:rgba(77,184,160,0.15);color:var(--accent-teal);border-radius:10px;padding:1px 6px;font-size:0.65rem;font-family:var(--font-mono)"></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Stats Banner -->
+  <div class="stats-banner">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <span class="stat-num" id="stat-papers">0</span>
+        <span class="stat-label">Papers</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num" id="stat-branches">0</span>
+        <span class="stat-label">Branches</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num" id="stat-subjects">0</span>
+        <span class="stat-label">Subjects</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num" id="stat-downloads">0</span>
+        <span class="stat-label">Downloads</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="ticker-wrap">
+        <div class="ticker" id="ticker">
+          <span>Trending: <em>Data Structures using C — B.Tech CSE Sem 3</em></span>
+          <span>·</span>
+          <span>Popular: <em>Machine Learning — B.Tech CSE 2024</em></span>
+          <span>·</span>
+          <span>New: <em>Deep Learning — B.Tech CSE Sem 8</em></span>
+          <span>·</span>
+          <span>Hot: <em>Python Programming — BCA Sem 5</em></span>
+          <span>·</span>
+          <span>Trending: <em>DBMS — B.Tech CSE Sem 4</em></span>
+          <span>·</span>
+          <span>Popular: <em>Marketing Management — BBA Sem 3</em></span>
+          <span>·</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero-ornament">
+    <div class="hero-ornament-inner">
+      <div class="hero-title-area">
+        <h1 class="hero-title">Birla Institute of <em>Applied Sciences</em></h1>
+        <p class="hero-sub">Bhimtal, Uttarakhand &nbsp;·&nbsp; Question Paper Archive &nbsp;·&nbsp; Free Access</p>
+      </div>
+      <div class="hero-deco">
+        <div class="deco-circle"></div>
+        <div class="deco-circle" style="width:60px;height:60px;opacity:0.5"></div>
+        <div class="deco-circle" style="width:36px;height:36px;opacity:0.3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Layout -->
+  <div class="main-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+      <div class="filter-section">
+        <div class="filter-label">Programme</div>
+        <div class="filter-chips" id="subject-chips"></div>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-label">Branch</div>
+        <div class="filter-chips" id="branch-chips"></div>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-label">Year</div>
+        <div class="year-grid" id="year-chips"></div>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-label">Exam Type</div>
+        <div class="filter-chips" id="type-chips"></div>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-label">Difficulty</div>
+        <div class="diff-row">
+          <button class="diff-btn active" data-diff="All">All</button>
+          <button class="diff-btn" data-diff="Easy">Easy</button>
+          <button class="diff-btn" data-diff="Medium">Mid</button>
+          <button class="diff-btn" data-diff="Hard">Hard</button>
+        </div>
+      </div>
+
+      <button class="clear-filters" id="clear-filters">
+        <i class="ti ti-filter-off" style="font-size:13px;margin-right:5px"></i>
+        Clear All Filters
+      </button>
+
+      <div class="ornament" style="margin-top:2rem">
+        <div class="ornament-line"></div>
+        <div class="ornament-glyph">— BIAS Bhimtal —</div>
+        <div class="ornament-line"></div>
+      </div>
+
+      <div style="font-family:var(--font-display);font-size:0.8rem;color:var(--muted);font-style:italic;text-align:center;line-height:1.7;padding:0 0.5rem">
+        "Knowledge is the treasure of a wise man."
+      </div>
+
+    </aside>
+
+    <!-- Content -->
+    <main class="content-area">
+
+      <div class="toolbar">
+        <div class="results-info" id="results-info">Loading…</div>
+        <div class="toolbar-right">
+          <select class="sort-select" id="sort-select">
+            <option value="popular">Most Popular</option>
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="az">A → Z</option>
+            <option value="year">By Year</option>
+          </select>
+          <div class="view-toggle">
+            <button class="view-btn active" id="view-grid" title="Grid View"><i class="ti ti-layout-grid"></i></button>
+            <button class="view-btn" id="view-list" title="List View"><i class="ti ti-layout-list"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="papers-grid" id="papers-grid"></div>
+
+    </main>
+  </div>
+
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" id="modal"></div>
+</div>
+
+<!-- Toasts -->
+<div class="toast-container" id="toast-container"></div>
+
+<script src="db.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
